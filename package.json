@@ -1,7 +1,7 @@
 {
     "name": "@alvasoft/alva-image-editor",
     "author": "Alvasoft",
-    "version": "5.6.14",
+    "version": "5.6.15",
     "license": "MIT",
     "repository": {
         "type": "git",
@@ -27,12 +27,11 @@
     },
     "private": false,
     "scripts": {
-        "set-env": "set NODE_OPTIONS=--openssl-legacy-provider",
-        "test": "npm run set-env && karma start",
+        "test": "node --openssl-legacy-provider node_modules/karma/bin/karma start",
         "test:ne": "KARMA_SERVER=ne karma start",
         "test:ex": "node exampleTest.js",
         "test:types": "tsc --project test/types",
-        "bundle": "npm run set-env && webpack && webpack -p",
+        "bundle": "node --openssl-legacy-provider node_modules/webpack/bin/webpack.js && node --openssl-legacy-provider node_modules/webpack/bin/webpack.js -p",
         "serve": "webpack-dev-server",
         "doc:dev": "tuidoc --dev",
         "doc": "tuidoc",
@@ -40,7 +39,7 @@
         "preversion": "npm run test",
         "version": "npm run bundle",
         "new-version:minor": "npm version minor",
-        "publish": "npm publish dist/ngx-validation"
+        "prepublishOnly": "npm run test && npm run bundle"
     },
     "dependencies": {
         "core-js-pure": "^3.0.0",
